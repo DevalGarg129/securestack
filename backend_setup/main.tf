@@ -22,7 +22,7 @@ resource "random_string" "suffix" {
 # 1. The S3 Bucket for Secure State Storage
 resource "aws_s3_bucket" "terraform_state" {
   bucket        = "secure-aws-tf-state-${random_string.suffix.result}"
-  force_destroy = true 
+  force_destroy = true
 
   tags = {
     Name = "Terraform State Storage Vault"
@@ -66,9 +66,9 @@ resource "aws_dynamodb_table" "terraform_locks" {
 
 # 3. Output the exact names so we can use them in the next phase
 output "state_bucket_name" {
-  value       = aws_s3_bucket.terraform_state.id
+  value = aws_s3_bucket.terraform_state.id
 }
 
 output "dynamodb_table_name" {
-  value       = aws_dynamodb_table.terraform_locks.name
+  value = aws_dynamodb_table.terraform_locks.name
 }
